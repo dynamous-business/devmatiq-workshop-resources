@@ -22,7 +22,7 @@ This workshop teaches you how to build that system. You'll create an "AI Layer" 
 1. **Baseline** - Apply your current AI workflow to a brownfield development task
 2. **PIV Loop** - Apply planning, implementing, and validating to the same task
 3. **Build a Skill** - Create your own workflow skill to automate something you do daily/weekly
-4. **AI-Optimized** - Build on top of an AI-optimized codebase (Python)
+4. **AI-Optimized** - Build on top of an AI-optimized codebase (Next.js)
 
 ## Contents
 
@@ -78,6 +78,8 @@ Example configuration demonstrating the AI Layer concepts from the workshop.
 
 ##### Installing agent-browser
 
+> **Optional for this workshop.** `agent-browser` is an advanced skill we won't be demoing live - feel free to skip the install steps below and come back to it later when you want browser-based validation in your own projects.
+
 The `agent-browser` skill requires the [Vercel agent-browser CLI](https://github.com/vercel-labs/agent-browser) to be installed:
 
 ```bash
@@ -118,6 +120,8 @@ This repo includes a [`.mcp.json`](./.mcp.json) configuration for the [official 
 
 **Or add via CLI:** `claude mcp add --transport sse atlassian https://mcp.atlassian.com/v1/mcp`
 
+> **Workshop note:** If you don't have Jira set up today, skip `/create-stories` — it's included for reference. The Atlassian OAuth prompt only triggers when you invoke that command, so the rest of the workshop works fine without Jira.
+
 ### GitHub Actions (CI/CD)
 
 Example workflows in [`.github/workflows/`](./.github/workflows/) demonstrating AI in CI/CD:
@@ -129,6 +133,8 @@ Example workflows in [`.github/workflows/`](./.github/workflows/) demonstrating 
 | [`security-review.yml`](./.github/workflows/security-review.yml) | PR opened | Security vulnerability scanning |
 
 #### Getting the GitHub Actions Working
+
+> **Note for workshop attendees:** The workflows in this repo are reference examples - you can read them to see how AI fits into CI/CD. The setup steps below are for wiring up Claude Code on your **own** repos after the workshop, not on this one. Skim now, set up later.
 
 1. **Install the Claude GitHub App** on your repository:
    - Go to [github.com/apps/claude](https://github.com/apps/claude)
@@ -156,21 +162,42 @@ Example workflows in [`.github/workflows/`](./.github/workflows/) demonstrating 
 
 If you have Claude Code installed, you can run `/install-github-app` inside Claude Code to set everything up interactively.
 
-## Exercise Repository
+## Exercise Repositories
 
-The hands-on exercises use a separate repository:
+The hands-on exercises use two separate repositories. Clone whichever you need before its exercise:
+
+### Exercises 1-3: Feature Flag Manager (Express + React + Vite)
 
 ```bash
-git clone https://github.com/dynamous-business/python-ai-optimized-codebase
-cd python-ai-optimized-codebase
+git clone https://github.com/dynamous-business/nextjs-feature-flag-exercise
+cd nextjs-feature-flag-exercise
+git checkout exercise-1
 ```
+
+Branches map to the workshop progression:
+
+| Branch | Use For | What's In It |
+|--------|---------|--------------|
+| `exercise-1` | Exercise 1 - Baseline | Starter feature flag CRUD app, no filtering yet. Apply your current AI workflow to add filtering. |
+| `exercise-2` | Exercise 2 - PIV Loop | Same task, but with `.agents/` PRDs/plans/reference docs in place. Apply Plan-Implement-Validate. |
+| `exercise-3` | Exercise 3 - Build a Skill | Extended state. Build a reusable skill in `.claude/skills/` for something you do daily/weekly. |
+
+### Exercise 4: AI-Optimized Codebase (Next.js + Bun)
+
+```bash
+git clone https://github.com/dynamous-business/nextjs-ai-optimized-codebase
+cd nextjs-ai-optimized-codebase
+```
+
+Build any feature you want on top of a production-ready, AI-optimized codebase. The repo demonstrates vertical slice architecture, strict TypeScript + Biome, Drizzle + Supabase, and the self-correcting feedback loop the workshop teaches.
 
 ## Prerequisites
 
 - Claude Code installed and configured
 - GitHub account
-- Python 3.11+ installed
 - Git installed
+- **For Exercises 1-3** (nextjs-feature-flag-exercise): Node.js 18+ and [pnpm](https://pnpm.io/installation)
+- **For Exercise 4** (nextjs-ai-optimized-codebase): Node.js 20+ and [Bun](https://bun.sh/)
 
 ## Key Takeaways
 
